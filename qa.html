@@ -1,11 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Interview Q&A · Backend & Full-Stack</title>
   <style>
+    /* ===== RESET & BASE ===== */
     * {
       margin: 0;
       padding: 0;
@@ -14,52 +15,55 @@
 
     body {
       background: #0b0f1a;
-      font-family:
-        system-ui,
-        -apple-system,
-        "Segoe UI",
-        Roboto,
-        sans-serif;
-      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: clamp(0.75rem, 4vw, 2rem) clamp(0.5rem, 3vw, 1rem);
       color: #e5edf5;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* ===== STICKY NAVIGATION ===== */
+    /* ===== STICKY NAVIGATION (responsive) ===== */
     .nav-menu {
       position: sticky;
       top: 0;
       z-index: 1000;
       background: #0f1622;
       border-bottom: 2px solid #2b3648;
-      padding: 0.6rem 1.5rem;
-      margin-bottom: 1.5rem;
+      padding: 0.5rem clamp(0.6rem, 2vw, 1.5rem);
+      margin-bottom: 1.2rem;
       border-radius: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem 0.8rem;
       align-items: center;
+      gap: 0.3rem 0.6rem;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      transition: border-radius 0.2s;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .nav-menu .nav-title {
       font-weight: 700;
       color: #5f9eff;
-      font-size: 0.9rem;
-      margin-right: 0.5rem;
+      font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+      margin-right: 0.3rem;
       letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
     .nav-menu a {
       color: #a0bada;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: clamp(0.6rem, 2.2vw, 0.78rem);
       font-weight: 500;
       padding: 0.2rem 0.6rem;
       border-radius: 20px;
       transition: all 0.2s;
       white-space: nowrap;
       border: 1px solid transparent;
+      line-height: 1.3;
     }
 
     .nav-menu a:hover {
@@ -72,61 +76,70 @@
       margin-right: 0.2rem;
     }
 
+    /* ===== CONTAINER ===== */
     .container {
       max-width: 1100px;
       margin: 0 auto;
       background: #141a26;
-      border-radius: 2rem;
-      padding: 2rem 2.5rem;
+      border-radius: clamp(1rem, 5vw, 2rem);
+      padding: clamp(1rem, 4vw, 2.5rem);
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
       border: 1px solid #2b3648;
     }
 
+    /* ===== HEADINGS ===== */
     h1 {
-      font-size: 2.2rem;
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
       font-weight: 600;
       border-bottom: 4px solid #2b3a4e;
       padding-bottom: 0.5rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
       color: #f0f7ff;
+      line-height: 1.3;
     }
 
     h1 small {
-      font-size: 1rem;
+      font-size: clamp(0.7rem, 3vw, 1rem);
       font-weight: 400;
       color: #9bb5d4;
-      margin-left: 0.5rem;
+      margin-left: 0.3rem;
+      line-height: 1.4;
     }
 
     h2 {
-      font-size: 1.6rem;
+      font-size: clamp(1.25rem, 4.5vw, 1.6rem);
       font-weight: 600;
-      margin-top: 2.2rem;
-      margin-bottom: 1rem;
+      margin-top: clamp(1.5rem, 5vw, 2.2rem);
+      margin-bottom: 0.8rem;
       padding-bottom: 0.3rem;
       border-bottom: 2px dashed #2f4057;
       color: #d6e6ff;
       scroll-margin-top: 80px;
+      line-height: 1.3;
     }
 
     h3 {
-      font-size: 1.2rem;
+      font-size: clamp(1rem, 3.8vw, 1.2rem);
       font-weight: 600;
       margin-top: 1.6rem;
       margin-bottom: 0.3rem;
       color: #c4d9f5;
       background: #1e2a3a;
-      padding: 0.1rem 1rem 0.1rem 0.8rem;
+      padding: 0.15rem 1rem 0.15rem 0.8rem;
       border-radius: 0 20px 20px 0;
       border-left: 5px solid #3b82f6;
       display: inline-block;
       scroll-margin-top: 80px;
+      line-height: 1.4;
+      max-width: 100%;
+      word-break: break-word;
     }
 
+    /* ===== Q&A GRID ===== */
     .qa-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -144,6 +157,7 @@
       border-left: 3px solid #2a3f5a;
       align-items: start;
       transition: background 0.2s;
+      word-break: break-word;
     }
 
     .qa-item:hover {
@@ -154,8 +168,9 @@
     .qa-item .q {
       font-weight: 600;
       color: #b6d0f0;
-      font-size: 0.98rem;
+      font-size: clamp(0.85rem, 2.8vw, 0.98rem);
       padding-top: 0.1rem;
+      line-height: 1.4;
     }
 
     .qa-item .q::before {
@@ -166,7 +181,8 @@
 
     .qa-item .a {
       color: #d6e5f5;
-      font-size: 0.97rem;
+      font-size: clamp(0.83rem, 2.8vw, 0.97rem);
+      line-height: 1.6;
     }
 
     .qa-item .a::before {
@@ -178,12 +194,15 @@
     .qa-item .a code,
     .inline-code {
       background: #1f2b3d;
-      padding: 0.05rem 0.5rem;
+      padding: 0.05rem 0.4rem;
       border-radius: 12px;
       font-family: "JetBrains Mono", "Fira Code", monospace;
-      font-size: 0.85rem;
+      font-size: clamp(0.7rem, 2.5vw, 0.85rem);
       color: #d6e5ff;
       border: 1px solid #2f405a;
+      word-break: break-word;
+      display: inline;
+      line-height: 1.4;
     }
 
     .qa-item .a .highlight {
@@ -194,6 +213,31 @@
       font-weight: 500;
     }
 
+    .qa-item .a pre {
+      background: #0b0f1a;
+      color: #d4d4d4;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+      border: 1px solid #2b3648;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      margin: 0.5rem 0;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .qa-item .a pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* ===== FOOTNOTE ===== */
     .footnote {
       margin-top: 2.5rem;
       background: #1a2332;
@@ -202,21 +246,23 @@
       text-align: center;
       color: #a0bada;
       border: 1px solid #2d3f56;
-      font-size: 0.95rem;
+      font-size: clamp(0.75rem, 2.6vw, 0.95rem);
+      line-height: 1.5;
+      word-break: break-word;
     }
 
     /* ===== BACK TO TOP BUTTON ===== */
     .back-to-top {
       position: fixed;
-      bottom: 2rem;
-      right: 2rem;
+      bottom: clamp(0.75rem, 3vw, 2rem);
+      right: clamp(0.75rem, 3vw, 2rem);
       background: #3b82f6;
       color: white;
       border: none;
       border-radius: 50%;
-      width: 48px;
-      height: 48px;
-      font-size: 1.3rem;
+      width: clamp(40px, 8vw, 48px);
+      height: clamp(40px, 8vw, 48px);
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
       transition: all 0.3s;
@@ -224,6 +270,10 @@
       visibility: hidden;
       transform: translateY(20px);
       z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
     }
 
     .back-to-top.visible {
@@ -237,6 +287,9 @@
       transform: scale(1.05);
     }
 
+    /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+    /* Tablet & below: stack Q&A columns */
     @media (max-width: 720px) {
       .container {
         padding: 1.2rem;
@@ -245,7 +298,7 @@
       .qa-item {
         grid-template-columns: 1fr;
         gap: 0.2rem;
-        padding: 0.6rem 0.6rem;
+        padding: 0.6rem 0.7rem;
       }
 
       .qa-item .q {
@@ -253,32 +306,242 @@
       }
 
       .qa-item .a {
-        font-size: 0.93rem;
+        font-size: 0.9rem;
       }
 
       .nav-menu {
         padding: 0.4rem 0.8rem;
         gap: 0.3rem 0.5rem;
         border-radius: 8px;
+        margin-bottom: 1rem;
       }
 
       .nav-menu a {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         padding: 0.1rem 0.4rem;
       }
 
       .nav-menu .nav-title {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         width: 100%;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.15rem;
+        text-align: center;
       }
 
       .back-to-top {
         bottom: 1rem;
         right: 1rem;
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Small phones (≤480px) */
+    @media (max-width: 480px) {
+      body {
+        padding: 0.5rem 0.3rem;
+      }
+
+      .container {
+        padding: 0.9rem;
+        border-radius: 1rem;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+        gap: 0.2rem;
+        border-bottom-width: 3px;
+      }
+
+      h1 small {
+        font-size: 0.65rem;
+        display: block;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0.2rem;
+      }
+
+      h2 {
+        font-size: 1.15rem;
+        margin-top: 1.2rem;
+        padding-bottom: 0.2rem;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+        padding: 0.1rem 0.7rem 0.1rem 0.6rem;
+        border-left-width: 4px;
+      }
+
+      .qa-item {
+        padding: 0.5rem 0.6rem;
+        border-left-width: 2px;
+        border-radius: 8px;
+      }
+
+      .qa-item .q {
+        font-size: 0.87rem;
+      }
+
+      .qa-item .a {
+        font-size: 0.84rem;
+      }
+
+      .qa-item .a code,
+      .inline-code {
+        font-size: 0.68rem;
+        padding: 0.05rem 0.3rem;
+      }
+
+      .nav-menu {
+        padding: 0.35rem 0.5rem;
+        gap: 0.2rem 0.35rem;
+        border-radius: 6px;
+      }
+
+      .nav-menu a {
+        font-size: 0.6rem;
+        padding: 0.1rem 0.35rem;
+      }
+
+      .nav-menu .nav-emoji {
+        margin-right: 0.1rem;
+      }
+
+      .footnote {
+        font-size: 0.7rem;
+        padding: 0.6rem 0.8rem;
+        border-radius: 20px;
+        margin-top: 1.5rem;
+      }
+
+      .back-to-top {
+        bottom: 0.6rem;
+        right: 0.6rem;
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+      }
+    }
+
+    /* Very small phones (≤360px) */
+    @media (max-width: 360px) {
+      .qa-item .q {
+        font-size: 0.8rem;
+      }
+
+      .qa-item .a {
+        font-size: 0.78rem;
+      }
+
+      .qa-item .a code {
+        font-size: 0.62rem;
+      }
+
+      .nav-menu a {
+        font-size: 0.55rem;
+        padding: 0.05rem 0.25rem;
+      }
+
+      h2 {
+        font-size: 1.05rem;
+      }
+
+      h3 {
+        font-size: 0.88rem;
+      }
+    }
+
+    /* Large screens: keep grid Q&A side-by-side but adjust ratio for better readability */
+    @media (min-width: 1000px) {
+      .qa-item {
+        grid-template-columns: 1fr 2.8fr;
+        gap: 0.5rem 2rem;
+      }
+    }
+
+    /* Touch-friendly adjustments */
+    @media (hover: none) {
+      .qa-item:hover {
+        background: #101723;
+        border-left-color: #2a3f5a;
+      }
+
+      .nav-menu a:hover {
+        background: transparent;
+        color: #a0bada;
+        border-color: transparent;
+      }
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+      .back-to-top {
+        transition: opacity 0.1s, visibility 0.1s;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+        padding: 0.5in;
+      }
+
+      .container {
+        box-shadow: none;
+        border: none;
+        background: white;
+        padding: 0;
+      }
+
+      .nav-menu,
+      .back-to-top {
+        display: none;
+      }
+
+      .qa-item {
+        background: none;
+        border-left: 2px solid #ccc;
+        break-inside: avoid;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: black;
+      }
+
+      .qa-item .q {
+        color: #333;
+      }
+
+      .qa-item .a {
+        color: #222;
+      }
+
+      .qa-item .a code {
+        background: #f0f0f0;
+        border-color: #ccc;
+        color: #111;
+      }
+
+      .qa-item .a .highlight {
+        background: #eee;
+        color: #333;
+      }
+
+      .qa-item .a pre {
+        background: #f5f5f5;
+        border-color: #ccc;
+        color: #111;
       }
     }
   </style>
@@ -1152,440 +1415,6 @@ console.log(6);
           <strong>SIGTERM</strong> → Sent when the operating system or container requests termination.
         </span>
       </div>
-      <!-- ===== EXPANSION PANEL ===== -->
-      <details class="expansion-panel" style="
-            margin-top: 24px;
-            border: 1px solid #2b3648;
-            border-radius: 16px;
-            padding: 0;
-            overflow: hidden;
-            background: #101723;
-          ">
-        <summary style="
-              background: #1a2536;
-              color: #d6e6ff;
-              padding: 14px 22px;
-              cursor: pointer;
-              font-weight: 600;
-              font-size: 1rem;
-              list-style: none;
-              display: flex;
-              align-items: center;
-              gap: 12px;
-              user-select: none;
-              border-bottom: 2px solid #2b3a4e;
-              transition: background 0.2s;
-            ">
-          <span style="font-size: 1.3rem">📘</span> Event Loop & Async Cheat
-          Sheet
-          <span style="
-                margin-left: auto;
-                font-size: 0.85rem;
-                opacity: 0.6;
-                font-weight: 400;
-              ">▼ expand</span>
-        </summary>
-        <div style="
-              padding: 20px 24px 24px 24px;
-              background: #0f1622;
-              line-height: 1.7;
-              color: #d6e5f5;
-            ">
-          <!-- 1. Call Stack -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 0 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            1. Call Stack
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>محل اجرای کدهای Sync.</li>
-            <li>
-              فقط <strong style="color: #ffd966">یک</strong> تابع در هر لحظه
-              اجرا می‌شود.
-            </li>
-          </ul>
-          <pre
-            style="
-                background: #0b0f1a;
-                color: #d4d4d4;
-                padding: 12px 16px;
-                border-radius: 10px;
-                overflow-x: auto;
-                font-size: 0.85rem;
-                border: 1px solid #2b3648;
-                font-family:
-                  &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace;
-              "><span style="color: #569cd6;">console</span>.<span style="color: #dcdcaa;">log</span>(<span style="color: #ce9178;">"A"</span>);
-<span style="color: #569cd6;">console</span>.<span style="color: #dcdcaa;">log</span>(<span style="color: #ce9178;">"B"</span>);</pre>
-
-          <!-- 2. Event-driven -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            2. Event-driven
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>
-              برنامه منتظر <strong style="color: #ffd966">Event</strong> (مثل
-              درخواست HTTP، کلیک، اتمام I/O) می‌ماند.
-            </li>
-            <li>وقتی Event رخ داد، کد مربوط به آن اجرا می‌شود.</li>
-          </ul>
-
-          <!-- 3. Non-blocking I/O -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            3. Non-blocking I/O
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>
-              عملیات I/O (فایل، دیتابیس، شبکه) Thread اصلی را متوقف نمی‌کند.
-            </li>
-            <li>
-              Node کار را به سیستم‌عامل یا libuv می‌دهد و خودش ادامه می‌دهد.
-            </li>
-          </ul>
-
-          <!-- 4. Promise -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            4. Promise
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>نتیجه‌ی یک عملیات Async را نگه می‌دارد.</li>
-          </ul>
-          <div style="
-                background: #0b0f1a;
-                padding: 10px 16px;
-                border-radius: 10px;
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                white-space: pre;
-                font-size: 0.85rem;
-                border: 1px solid #2b3648;
-                color: #d4d4d4;
-              ">
-            Pending │ ├── Fulfilled └── Rejected
-          </div>
-
-          <!-- 5. async / await -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            5. async / await
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">await</code>
-              فقط <strong style="color: #ffd966">همان تابع async</strong> را
-              متوقف می‌کند.
-            </li>
-            <li>کل Node.js متوقف نمی‌شود.</li>
-          </ul>
-          <pre
-            style="
-                background: #0b0f1a;
-                color: #d4d4d4;
-                padding: 12px 16px;
-                border-radius: 10px;
-                overflow-x: auto;
-                font-size: 0.85rem;
-                border: 1px solid #2b3648;
-                font-family:
-                  &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace;
-              "><span style="color: #569cd6;">const</span> users = <span style="color: #c586c0;">await</span> db.<span style="color: #dcdcaa;">getUsers</span>();</pre>
-
-          <!-- 6. Event Loop -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            6. Event Loop
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>وقتی Call Stack خالی شد، تصمیم می‌گیرد چه چیزی اجرا شود.</li>
-          </ul>
-          <div style="
-                background: #0b0f1a;
-                padding: 10px 16px;
-                border-radius: 10px;
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                white-space: pre;
-                font-size: 0.85rem;
-                border: 1px solid #2b3648;
-                color: #d4d4d4;
-              ">
-            Call Stack خالی شد │ ▼ Microtaskها │ ▼ یک Macrotask │ ▼ دوباره
-            Microtaskها
-          </div>
-
-          <!-- 7. Microtask Queue -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            7. Microtask Queue
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>اولویت بالاتر.</li>
-            <li>
-              شامل:
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">Promise.then</code>،
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">catch</code>،
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">finally</code>،
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">await</code>،
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">queueMicrotask</code>
-            </li>
-          </ul>
-
-          <!-- 8. Macrotask Queue -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            8. Macrotask Queue
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>اولویت پایین‌تر.</li>
-            <li>
-              شامل:
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">setTimeout</code>،
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">setInterval</code>،
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">setImmediate</code>، I/O callbacks
-            </li>
-          </ul>
-
-          <!-- 9. ترتیب اجرا -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            9. ترتیب اجرا
-          </h4>
-          <pre
-            style="
-                background: #0b0f1a;
-                color: #d4d4d4;
-                padding: 12px 16px;
-                border-radius: 10px;
-                overflow-x: auto;
-                font-size: 0.85rem;
-                border: 1px solid #2b3648;
-                font-family:
-                  &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace;
-              "><span style="color: #569cd6;">console</span>.<span style="color: #dcdcaa;">log</span>(<span style="color: #ce9178;">1</span>);
-
-<span style="color: #dcdcaa;">setTimeout</span>(() => <span style="color: #569cd6;">console</span>.<span style="color: #dcdcaa;">log</span>(<span style="color: #ce9178;">2</span>));
-
-<span style="color: #569cd6;">Promise</span>.<span style="color: #dcdcaa;">resolve</span>().<span style="color: #dcdcaa;">then</span>(() => <span style="color: #569cd6;">console</span>.<span style="color: #dcdcaa;">log</span>(<span style="color: #ce9178;">3</span>));
-
-<span style="color: #569cd6;">console</span>.<span style="color: #dcdcaa;">log</span>(<span style="color: #ce9178;">4</span>);</pre>
-          <p style="margin: 4px 0 6px 0; color: #b6d0f0; font-weight: 500" dir="rtl">
-            خروجی:
-          </p>
-          <pre style="
-                background: #0b0f1a;
-                color: #d4d4d4;
-                padding: 12px 16px;
-                border-radius: 10px;
-                overflow-x: auto;
-                font-size: 0.85rem;
-                border: 1px solid #2b3648;
-                font-family:
-                  &quot;JetBrains Mono&quot;, &quot;Fira Code&quot;, monospace;
-              ">
-1
-4
-3
-2</pre>
-
-          <!-- 10. setImmediate -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              ">
-            10. setImmediate
-          </h4>
-          <ul style="margin: 6px 0 10px 20px; color: #c4d9f5" dir="rtl">
-            <li>
-              مثل
-              <code style="
-                    background: #1a2536;
-                    padding: 0.05rem 0.5rem;
-                    border-radius: 12px;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.85rem;
-                    color: #d6e5ff;
-                    border: 1px solid #2b3648;
-                  ">setTimeout</code>
-              فوری اجرا نمی‌شود.
-            </li>
-            <li>
-              در <strong style="color: #ffd966">Check phase</strong> اجرا
-              می‌شود.
-            </li>
-            <li>یک Macrotask است.</li>
-          </ul>
-
-          <!-- قانون طلایی -->
-          <h4 style="
-                color: #b6d0f0;
-                font-size: 1.05rem;
-                margin: 18px 0 6px 0;
-                border-bottom: 2px solid #2b3648;
-                padding-bottom: 6px;
-              " dir="rtl">
-            🏆 قانون طلایی مصاحبه
-          </h4>
-          <div style="
-                background: #0b0f1a;
-                padding: 10px 16px;
-                border-radius: 10px;
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                white-space: pre;
-                font-size: 0.85rem;
-                border: 1px solid #2b3648;
-                color: #d4d4d4;
-              ">
-            کد Sync ↓ Call Stack ↓ اگر Async بود: ↓ I/O یا Timer ↓ Promise →
-            Microtask Queue setTimeout / setImmediate / I/O → Macrotask ↓ Call
-            Stack خالی شد ↓ تمام Microtaskها ↓ یک Macrotask ↓ تکرار...
-          </div>
-
-          <!-- یک جمله برای حفظ کردن -->
-          <div style="
-                background: #1a2536;
-                padding: 14px 18px;
-                border-radius: 12px;
-                border-right: 6px solid #3b82f6;
-                margin-top: 18px;
-                border: 1px solid #2b3648;
-                border-right-width: 6px;
-              " dir="rtl">
-            <strong style="color: #ffd966; font-size: 0.95rem">💡 یک جمله برای حفظ کردن</strong>
-            <p style="
-                  margin: 6px 0 0 0;
-                  font-style: italic;
-                  color: #c4d9f5;
-                  font-size: 0.95rem;
-                ">
-              Node.js تک‌ترد است، اما به کمک Event Loop، عملیات I/O را به
-              libuv/سیستم‌عامل می‌سپارد، سپس هنگام خالی شدن Call Stack ابتدا
-              تمام Microtaskها (Promise، await) و بعد یک Macrotask
-              (setTimeout، setImmediate، I/O) را اجرا می‌کند.
-            </p>
-          </div>
-        </div>
-      </details>
-
     </div>
 
     <!-- ========== REDIS ========== -->
