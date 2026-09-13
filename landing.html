@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="description" content="Dev Hub — Interview Q&A, games, and dev resources." />
+    <title>MMDREZA21 · Dev Hub</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Dev Hub" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0b0f1a;
+            --card: #141a26;
+            --card-hover: #1a2536;
+            --border: #2b3648;
+            --text: #e5edf5;
+            --muted: #9bb5d4;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: clamp(1rem, 4vw, 2.5rem) clamp(0.75rem, 3vw, 1.5rem);
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12), transparent 40%),
+                radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.10), transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            margin-bottom: clamp(1.5rem, 5vw, 2.5rem);
+            animation: fadeUp 0.6s ease;
+        }
+
+        .logo {
+            width: clamp(64px, 14vw, 88px);
+            height: clamp(64px, 14vw, 88px);
+            margin: 0 auto 0.8rem;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.35);
+            user-select: none;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #f0f7ff 30%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            color: var(--muted);
+            font-size: clamp(0.85rem, 2.8vw, 1rem);
+            margin-top: 0.3rem;
+        }
+
+        /* ===== INSTALL BANNER ===== */
+        .install-banner {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #1e293b, #1a2536);
+            border: 1px solid var(--accent);
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            margin: 1rem auto 0;
+            max-width: 480px;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+        }
+
+        .install-banner.show {
+            display: flex;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .install-banner span {
+            flex: 1;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .install-banner button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .install-banner button:hover {
+            background: var(--accent-hover);
+        }
+
+        .install-banner .dismiss {
+            background: transparent;
+            color: var(--muted);
+            padding: 0.4rem 0.5rem;
+            font-size: 1rem;
+        }
+
+        /* ===== SEARCH ===== */
+        .search-wrap {
+            position: relative;
+            max-width: 480px;
+            margin: 1.5rem auto 2rem;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.75rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: var(--text);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .search-wrap::before {
+            content: "🔍";
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.95rem;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* ===== GRID ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+            gap: clamp(0.75rem, 2.5vw, 1rem);
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 1rem 1.1rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.5s ease backwards;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(59, 130, 246, 0.08));
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            background: var(--card-hover);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:active {
+            transform: translateY(-1px);
+        }
+
+        .card .icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            background: #1e2a3a;
+            border: 1px solid var(--border);
+            z-index: 1;
+        }
+
+        .card .info {
+            flex: 1;
+            min-width: 0;
+            z-index: 1;
+        }
+
+        .card .info h2 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card .info p {
+            font-size: 0.78rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card .arrow {
+            color: var(--muted);
+            font-size: 1.1rem;
+            transition: transform 0.25s, color 0.25s;
+            z-index: 1;
+        }
+
+        .card:hover .arrow {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        /* Category accents */
+        .card[data-cat="backend"] .icon {
+            background: rgba(34, 197, 94, 0.15);
+            border-color: rgba(34, 197, 94, 0.4);
+        }
+
+        .card[data-cat="frontend"] .icon {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .card[data-cat="devops"] .icon {
+            background: rgba(168, 85, 247, 0.15);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .card[data-cat="qa"] .icon {
+            background: rgba(245, 158, 11, 0.15);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+
+        .card[data-cat="game"] .icon {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .card[data-cat="home"] .icon {
+            background: rgba(148, 163, 184, 0.15);
+            border-color: rgba(148, 163, 184, 0.4);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.4rem;
+            font-size: 0.75rem;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+            animation: pulse 2s ease infinite;
+        }
+
+        .dot.offline {
+            background: #ef4444;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .card {
+                padding: 0.85rem 0.9rem;
+                gap: 0.75rem;
+            }
+
+            .card .icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .card .info h2 {
+                font-size: 0.9rem;
+            }
+
+            .card .info p {
+                font-size: 0.72rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div class="logo">⚡</div>
+            <h1>Dev Hub</h1>
+            <p class="tagline">Interview Q&amp;A · Games · Dev Resources</p>
+
+            <!-- Install PWA banner -->
+            <div class="install-banner" id="installBanner">
+                <span>📲 Install this app for offline access</span>
+                <button id="installBtn">Install</button>
+                <button class="dismiss" id="dismissBtn" aria-label="Dismiss">✕</button>
+            </div>
+        </header>
+
+        <!-- Search -->
+        <div class="search-wrap">
+            <input type="search" id="searchInput" placeholder="Search pages…" autocomplete="off"
+                aria-label="Search pages" />
+        </div>
+
+        <!-- Cards grid -->
+        <main class="grid" id="grid">
+            <a class="card" href="./index.html" data-cat="home" style="animation-delay: 0.00s">
+                <div class="icon">🏠</div>
+                <div class="info">
+                    <h2>Home (EN)</h2>
+                    <p>English landing page</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="./indexFa.html" data-cat="home" style="animation-delay: 0.03s">
+                <div class="icon">🇮🇷</div>
+                <div class="info">
+                    <h2>Home (FA)</h2>
+                    <p>Persian landing page</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="./qa.html" data-cat="qa" style="animation-delay: 0.06s">
+                <div class="icon">💬</div>
+                <div class="info">
+                    <h2>All Q&amp;A</h2>
+                    <p>Full interview Q&amp;A (all topics)</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="./backend-qa.html" data-cat="backend" style="animation-delay: 0.09s">
+                <div class="icon">🟢</div>
+                <div class="info">
+                    <h2>Backend Q&amp;A</h2>
+                    <p>Node.js · NestJS · DB · Auth</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="./frontend-qa.html" data-cat="frontend" style="animation-delay: 0.12s">
+                <div class="icon">⚛️</div>
+                <div class="info">
+                    <h2>Frontend Q&amp;A</h2>
+                    <p>JS/TS · Vue · Nuxt · Next · React</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="./devops-qa.html" data-cat="devops" style="animation-delay: 0.15s">
+                <div class="icon">🐳</div>
+                <div class="info">
+                    <h2>DevOps Q&amp;A</h2>
+                    <p>Docker · Git · REST · Security</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a class="card" href="./Game.html" data-cat="game" style="animation-delay: 0.18s">
+                <div class="icon">🎮</div>
+                <div class="info">
+                    <h2>Game</h2>
+                    <p>Play a mini game</p>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+        </main>
+
+        <footer>
+            <div>
+                Made with ⚡ by <a href="https://github.com/MMDREZA21" target="_blank" rel="noopener">MMDREZA21</a>
+            </div>
+            <div class="status">
+                <span class="dot" id="statusDot"></span>
+                <span id="statusText">Online</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /* ===== Service Worker ===== */
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch((err) =>
+                    console.warn("SW registration failed:", err)
+                );
+            });
+        }
+
+        /* ===== Install prompt ===== */
+        let deferredPrompt = null;
+        const installBanner = document.getElementById("installBanner");
+        const installBtn = document.getElementById("installBtn");
+        const dismissBtn = document.getElementById("dismissBtn");
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (!localStorage.getItem("pwa-dismissed")) {
+                installBanner.classList.add("show");
+            }
+        });
+
+        installBtn.addEventListener("click", async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            installBanner.classList.remove("show");
+            if (outcome === "accepted") {
+                console.log("PWA installed");
+            }
+        });
+
+        dismissBtn.addEventListener("click", () => {
+            installBanner.classList.remove("show");
+            localStorage.setItem("pwa-dismissed", "1");
+        });
+
+        window.addEventListener("appinstalled", () => {
+            installBanner.classList.remove("show");
+            deferredPrompt = null;
+        });
+
+        /* ===== Online/offline status ===== */
+        const dot = document.getElementById("statusDot");
+        const statusText = document.getElementById("statusText");
+
+        function updateStatus() {
+            const online = navigator.onLine;
+            dot.classList.toggle("offline", !online);
+            statusText.textContent = online ? "Online" : "Offline · cached pages available";
+        }
+        window.addEventListener("online", updateStatus);
+        window.addEventListener("offline", updateStatus);
+        updateStatus();
+
+        /* ===== Search filter ===== */
+        const searchInput = document.getElementById("searchInput");
+        const cards = Array.from(document.querySelectorAll(".card"));
+        const grid = document.getElementById("grid");
+
+        searchInput.addEventListener("input", () => {
+            const q = searchInput.value.trim().toLowerCase();
+            let visible = 0;
+
+            cards.forEach((card) => {
+                const text = card.textContent.toLowerCase();
+                const match = !q || text.includes(q);
+                card.style.display = match ? "" : "none";
+                if (match) visible++;
+            });
+
+            // Empty state
+            let empty = grid.querySelector(".empty");
+            if (visible === 0) {
+                if (!empty) {
+                    empty = document.createElement("div");
+                    empty.className = "empty";
+                    empty.textContent = "No pages match your search.";
+                    grid.appendChild(empty);
+                }
+            } else if (empty) {
+                empty.remove();
+            }
+        });
+    </script>
+</body>
+
+</html>
