@@ -2499,14 +2499,60 @@ console.log(6);
       </div>
       <div class="qa-item">
         <span class="q">SSR / SSG / ISR / CSR?</span>
-        <span class="a"><strong>SSR</strong> (Server‑Side Rendering): rendered on the
-          server per request — good for dynamic, personalized content.
+        <span class="a">
+          <strong>SSR</strong> (Server-Side Rendering): rendered on the server per
+          request — good for dynamic, personalized content.
           <strong>SSG</strong> (Static Site Generation): built at build time —
-          fastest, ideal for static content. <strong>ISR</strong> (Incremental
-          Static Regeneration): SSG with revalidation — updates static pages
-          without full rebuild. <strong>CSR</strong> (Client‑Side Rendering):
-          rendered in the browser after initial load — good for highly
-          interactive apps but worse for SEO and performance.</span>
+          fastest, ideal for static content.
+          <strong>ISR</strong> (Incremental Static Regeneration): SSG with
+          revalidation — updates static pages without full rebuild.
+          <strong>CSR</strong> (Client-Side Rendering): rendered in the browser
+          after initial load — good for highly interactive apps but worse for SEO
+          and performance.
+
+          <br><br>
+
+          <strong>SSG — build once:</strong>
+          <pre><code>export default async function Page() {
+  const data = await fetch(url).then(r =&gt; r.json());
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+
+          <strong>ISR — rebuild every 60s:</strong>
+          <pre><code>export const revalidate = 60;
+
+export default async function Page() {
+  const data = await fetch(url).then(r =&gt; r.json());
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+
+          <strong>SSR — rebuild every request:</strong>
+          <pre><code>export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const data = await fetch(url, { cache: "no-store" })
+    .then(r =&gt; r.json());
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+
+          <strong>CSR — render in the browser:</strong>
+          <pre><code>"use client";
+
+import { useEffect, useState } from "react";
+
+export default function Page() {
+  const [data, setData] = useState(null);
+
+  useEffect(() =&gt; {
+    fetch("/api/data")
+      .then(r =&gt; r.json())
+      .then(setData);
+  }, []);
+
+  if (!data) return &lt;p&gt;Loading…&lt;/p&gt;;
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+        </span>
       </div>
       <div class="qa-item">
         <span class="q">Metadata API?</span>
