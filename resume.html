@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohammad Reza Javadi — Frontend-Focused Full-Stack Developer</title>
+    <meta name="description"
+        content="Resume of Mohammad Reza Javadi — Frontend-focused Full-Stack Developer (React, Next.js, Vue, Nuxt, NestJS). Open to remote roles worldwide." />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', 'Source Serif Pro', serif;
+            font-size: 11pt;
+            line-height: 1.45;
+            color: #111;
+            background: #f4f4f5;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .resume {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 56px 66px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 22pt;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header .title {
+            font-size: 11.5pt;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .header .contact {
+            font-size: 10pt;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header .contact a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .header .contact a:hover {
+            text-decoration: underline;
+        }
+
+        .header .contact .sep {
+            margin: 0 7px;
+            color: #888;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-size: 12pt;
+            font-weight: 700;
+            border-bottom: 1px solid #111;
+            padding-bottom: 3px;
+            margin-bottom: 9px;
+            letter-spacing: 0.2px;
+        }
+
+        .summary {
+            font-size: 10.5pt;
+            line-height: 1.55;
+            text-align: justify;
+            color: #222;
+        }
+
+        .skills-list {
+            font-size: 10.5pt;
+            line-height: 1.55;
+        }
+
+        .skill-row {
+            margin-bottom: 3px;
+        }
+
+        .skill-row .label {
+            font-weight: 700;
+        }
+
+        .skill-row .items {
+            color: #222;
+        }
+
+        .entry {
+            margin-bottom: 13px;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .entry-title {
+            font-size: 11pt;
+            font-weight: 700;
+        }
+
+        .entry-date {
+            font-size: 10pt;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .entry-subtitle {
+            font-size: 10.5pt;
+            color: #333;
+            margin-top: 1px;
+        }
+
+        .entry-tech {
+            font-size: 10pt;
+            color: #333;
+            margin-top: 3px;
+            font-weight: 700;
+        }
+
+        .entry-tech .label {
+            font-weight: 400;
+            color: #111;
+        }
+
+        .entry ul {
+            margin-top: 4px;
+            padding-left: 18px;
+            font-size: 10.5pt;
+            color: #222;
+        }
+
+        .entry ul li {
+            margin-bottom: 2px;
+            line-height: 1.5;
+        }
+
+        .entry p {
+            font-size: 10.5pt;
+            color: #222;
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        .entry a {
+            color: #111;
+            text-decoration: none;
+            border-bottom: 1px solid #bbb;
+        }
+
+        .entry a:hover {
+            border-bottom-color: #111;
+        }
+
+        .project p {
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .project strong {
+            font-weight: 700;
+        }
+
+        .project .tag {
+            display: inline-block;
+            font-size: 8.5pt;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #555;
+            margin-left: 6px;
+            vertical-align: 1px;
+        }
+
+        .project .stack {
+            display: block;
+            font-size: 9.5pt;
+            color: #333;
+            font-style: italic;
+            font-weight: 700;
+            margin: 2px 0 1px;
+        }
+
+        .project a {
+            font-size: 9.5pt;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 0;
+                background: #fff;
+                font-size: 10.5pt;
+            }
+
+            .resume {
+                padding: 28px 20px;
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .header h1 {
+                font-size: 18pt;
+            }
+
+            .header .title {
+                font-size: 10.5pt;
+            }
+
+            .header .contact {
+                font-size: 9.5pt;
+            }
+
+            .entry-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+            }
+
+            .entry-date {
+                white-space: normal;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 14mm 13mm;
+            }
+
+            body {
+                background: #fff;
+                padding: 0;
+                font-size: 10pt;
+                line-height: 1.4;
+            }
+
+            .resume {
+                max-width: 100%;
+                padding: 0;
+                box-shadow: none;
+                margin: 0;
+            }
+
+            .header {
+                margin-bottom: 14px;
+            }
+
+            .header h1 {
+                font-size: 18pt;
+            }
+
+            .section {
+                margin-top: 12px;
+            }
+
+            .section-title {
+                font-size: 11pt;
+                margin-bottom: 6px;
+                break-after: avoid;
+            }
+
+            .entry,
+            .project {
+                break-inside: avoid;
+                margin-bottom: 8px;
+            }
+
+            a {
+                color: #111 !important;
+                text-decoration: none !important;
+                border-bottom: none !important;
+            }
+
+            /* Links are written out as short URLs in the markup, so no :after expansion is needed */
+        }
+    </style>
+</head>
+
+<body>
+    <main class="resume">
+
+        <header class="header">
+            <h1>Mohammad Reza Javadi</h1>
+            <div class="title">Frontend-Focused Full-Stack Developer | React · Next.js · Vue · Nuxt · NestJS</div>
+            <div class="contact">
+                <a href="mailto:mrezaj954@gmail.com">mrezaj954@gmail.com</a>
+                <span class="sep">|</span>
+                <a href="tel:+989935560310">+98 993 556 0310</a>
+                <span class="sep">|</span>
+                Karaj, Iran
+                <br>
+                <a href="https://github.com/mmdreza21" target="_blank"
+                    rel="noopener noreferrer">github.com/mmdreza21</a>
+                <span class="sep">|</span>
+                <a href="https://linkedin.com/in/mamadreza1998" target="_blank"
+                    rel="noopener noreferrer">linkedin.com/in/mamadreza1998</a>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary">
+                <strong>Frontend-focused full-stack developer</strong> with <strong>5+ years</strong> building
+                <strong>real-time trading and fintech</strong>
+                interfaces in <strong>React/Next.js and Vue/Nuxt</strong>, backed by <strong>NestJS, PostgreSQL and
+                    Redis</strong> on commercial
+                and personal projects. Led a <strong>Nuxt 2→3 migration</strong>, built a <strong>real-time trading
+                    room</strong> from scratch,
+                and ran <strong>Burp Suite security reviews</strong> on a production platform (<strong>OWASP Top 10
+                    certified</strong>).
+                Comfortable <strong>owning features end-to-end</strong>, from <strong>API contracts and WebSocket
+                    integration</strong> to
+                performance and deployment.
+            </p>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-list">
+                <div class="skill-row">
+                    <span class="label">Core Frontend:</span>
+                    <span class="items"><strong>React</strong>, <strong>Next.js</strong>, <strong>Vue 3</strong>,
+                        <strong>Nuxt 3</strong>, <strong>TypeScript</strong>, JavaScript, TanStack Query, Tailwind
+                        CSS</span>
+                </div>
+                <div class="skill-row">
+                    <span class="label">Core Backend:</span>
+                    <span class="items"><strong>Node.js</strong>, <strong>NestJS</strong>, Express, REST APIs,
+                        WebSockets / Socket.IO, JWT Auth, Prisma, <strong>PostgreSQL</strong>, <strong>Redis</strong>,
+                        SQL</span>
+                </div>
+                <div class="skill-row">
+                    <span class="label">Security:</span>
+                    <span class="items"><strong>OWASP Top 10 (Certified)</strong>, <strong>Burp Suite</strong>, XSS
+                        prevention, API &amp; auth hardening, input validation, rate limiting</span>
+                </div>
+                <div class="skill-row">
+                    <span class="label">Testing &amp; DevOps:</span>
+                    <span class="items"><strong>Vitest</strong>, <strong>Playwright</strong>, Jest, Supertest, Docker,
+                        Git, Nginx, PM2, Linux, Vercel</span>
+                </div>
+                <div class="skill-row">
+                    <span class="label">Also used:</span>
+                    <span class="items">Pinia, Zustand, Zod, Vuetify, Radix UI, Chakra UI, Sass, MySQL, MongoDB,
+                        OpenSearch,
+                        TypeORM, Mongoose, Swagger, Winston, Unity WebGL (embedding)</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Professional Experience</h2>
+
+            <article class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Independent Full-Stack Projects</span>
+                    <span class="entry-date">2026 – Present</span>
+                </div>
+                <div class="entry-subtitle">Self-directed · open to remote roles</div>
+                <ul>
+                    <li>Building and shipping <strong>full-stack projects</strong> (TaskForge, CarFinder, Smart Reader
+                        Search) with <strong>NestJS, Next.js, PostgreSQL and Docker</strong>; see Selected Projects.
+                    </li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Frontend Developer</span>
+                    <span class="entry-date">Mar 2020 – Dec 2025</span>
+                </div>
+                <div class="entry-subtitle">Sadra Tech — Karaj, Iran · <a href="https://cycfx.com" target="_blank"
+                        rel="noopener noreferrer">cycfx.com</a> · <a href="https://tahlilapp.com" target="_blank"
+                        rel="noopener noreferrer">tahlilapp.com</a></div>
+                <div class="entry-tech">
+                    <span class="label">Technologies:</span>
+                    Vue 3 · Nuxt 3 · Next.js · TypeScript · Vuetify · WebSockets · PM2
+                </div>
+                <ul>
+                    <li><strong>Led the migration</strong> of the Cycfx frontend from <strong>Nuxt 2 to Nuxt 3</strong>,
+                        reducing recurring bugs tied to the legacy setup.</li>
+                    <li>Built a <strong>real-time Trading Room</strong> from scratch, combining <strong>live market
+                            charting</strong> with a <strong>live TV chat</strong> layer, used by traders during peak
+                        market hours.</li>
+                    <li><strong>Improved load times</strong> on the highest-traffic trading routes using <strong>lazy
+                            loading, code splitting and render optimizations</strong>.</li>
+                    <li>Ran frontend <strong>penetration testing with Burp Suite</strong>, finding and fixing
+                        <strong>XSS and data-exposure issues</strong> before they reached production.</li>
+                    <li><strong>Hardened authentication flows</strong> (token storage, session handling, client-side
+                        attack surface) as part of a broader security review.</li>
+                    <li>Defined <strong>API contracts and WebSocket integrations</strong> with backend teams and helped
+                        keep production stable via <strong>PM2</strong>.</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Full Stack Intern</span>
+                    <span class="entry-date">Feb 2019 – Sep 2019</span>
+                </div>
+                <div class="entry-subtitle">3soot Web Iran — Iran</div>
+                <div class="entry-tech">
+                    <span class="label">Technologies:</span>
+                    Node.js · Express · Vue.js · Nuxt.js 2 · REST APIs
+                </div>
+                <ul>
+                    <li>Built <strong>REST APIs</strong> and authentication flows with <strong>Node.js and
+                            Express</strong>.</li>
+                    <li>Shipped frontend features in <strong>Vue.js / Nuxt.js 2</strong>, integrating backend APIs
+                        end-to-end.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Selected Projects</h2>
+
+            <article class="entry project">
+                <p>
+                    <strong>AVADND</strong> — Dungeons &amp; Dragons Platform
+                    <span class="tag">Commercial · Vue / Nuxt</span><br>
+                    <strong>Production platform</strong> for the Persian D&amp;D community with <strong>reusable Vue 3
+                        components</strong>,
+                    encyclopedic resources and interactive tools.
+                    <span class="stack">Vue 3 · Nuxt.js · TypeScript · Vuetify</span>
+                    <a href="https://avadnd.com/" target="_blank" rel="noopener noreferrer">avadnd.com</a>
+                </p>
+            </article>
+
+            <article class="entry project">
+                <p>
+                    <strong>TaskForge</strong> — AI-Powered Collaboration Platform
+                    <span class="tag">Full Stack</span><br>
+                    <strong>Real-time messaging</strong>, <strong>streaming AI assistance</strong> and embedded
+                    <strong>Unity WebGL</strong>, with <strong>JWT auth</strong>,
+                    <strong>role-based access</strong> and <strong>Redis-backed Socket.IO</strong>.
+                    <span class="stack">Nuxt 3 · NestJS · Prisma · PostgreSQL · Redis · Socket.IO · Docker</span>
+                    <a href="https://github.com/mmdreza21/Nestjs_prisma_task_manager" target="_blank"
+                        rel="noopener noreferrer">github.com/mmdreza21/Nestjs_prisma_task_manager</a>
+                </p>
+            </article>
+
+            <article class="entry project">
+                <p>
+                    <strong>CarFinder</strong> — Car Discovery &amp; Search Platform
+                    <span class="tag">Full Stack</span><br>
+                    Browse 1,798 cars across 15 brands and 230 generations with <strong>OpenSearch full-text
+                        search</strong> and <strong>faceted filters</strong>.
+                    <span class="stack">NestJS · PostgreSQL · OpenSearch · Next.js · TypeScript</span>
+                    <a href="https://github.com/mmdreza21/carfinder" target="_blank"
+                        rel="noopener noreferrer">github.com/mmdreza21/carfinder</a>
+                </p>
+            </article>
+
+            <article class="entry project">
+                <p>
+                    <strong>Smart Reader Search</strong> — Persian &amp; English Text Search App
+                    <span class="tag">Frontend · DevOps</span><br>
+                    Reading app with <strong>fast text search</strong> across <strong>Persian and English</strong>
+                    content, shipped as a
+                    <strong>containerized frontend</strong> (Node.js build stage, Nginx runtime).
+                    <span class="stack">React · Docker · Nginx · Vercel</span>
+                    <a href="https://smart-reader-search.vercel.app/" target="_blank"
+                        rel="noopener noreferrer">smart-reader-search.vercel.app</a>
+                    <a href="https://github.com/mmdreza21/smart-reader-search" target="_blank"
+                        rel="noopener noreferrer">github.com/mmdreza21/smart-reader-search</a>
+                </p>
+            </article>
+
+            <article class="entry project">
+                <p>
+                    <strong>Language Learning Marketplace</strong> — Backend API
+                    <span class="tag">Backend</span><br>
+                    REST API with <strong>JWT auth</strong>, <strong>role-based access</strong>, wallet payments,
+                    quizzes and <strong>Socket.IO</strong> club
+                    messaging, covered by <strong>integration tests</strong>.
+                    <span class="stack">Node.js · Express · MongoDB · Socket.IO · JWT · Jest · Supertest</span>
+                    <a href="https://github.com/mmdreza21/nodejs_express_learning_project" target="_blank"
+                        rel="noopener noreferrer">github.com/mmdreza21/nodejs_express_learning_project</a>
+                </p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <article class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Bachelor's Degree in Computer Engineering — Payame Noor University</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Certifications</h2>
+            <article class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">
+                        <a href="https://voorivex.academy/certificate/123mmdreza/owasp-exam" target="_blank"
+                            rel="noopener noreferrer">OWASP Top 10 — Certified</a>
+                    </span>
+                    <span class="entry-date">Voorivex Academy · 2023</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Languages</h2>
+            <p class="summary">English (B1) · Turkish (intermediate)</p>
+        </section>
+
+    </main>
+</body>
+
+</html>
