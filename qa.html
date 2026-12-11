@@ -2499,14 +2499,60 @@ console.log(6);
       </div>
       <div class="qa-item">
         <span class="q">SSR / SSG / ISR / CSR?</span>
-        <span class="a"><strong>SSR</strong> (Server‑Side Rendering): rendered on the
-          server per request — good for dynamic, personalized content.
+        <span class="a">
+          <strong>SSR</strong> (Server-Side Rendering): rendered on the server per
+          request — good for dynamic, personalized content.
           <strong>SSG</strong> (Static Site Generation): built at build time —
-          fastest, ideal for static content. <strong>ISR</strong> (Incremental
-          Static Regeneration): SSG with revalidation — updates static pages
-          without full rebuild. <strong>CSR</strong> (Client‑Side Rendering):
-          rendered in the browser after initial load — good for highly
-          interactive apps but worse for SEO and performance.</span>
+          fastest, ideal for static content.
+          <strong>ISR</strong> (Incremental Static Regeneration): SSG with
+          revalidation — updates static pages without full rebuild.
+          <strong>CSR</strong> (Client-Side Rendering): rendered in the browser
+          after initial load — good for highly interactive apps but worse for SEO
+          and performance.
+
+          <br><br>
+
+          <strong>SSG — build once:</strong>
+          <pre><code>export default async function Page() {
+  const data = await fetch(url).then(r =&gt; r.json());
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+
+          <strong>ISR — rebuild every 60s:</strong>
+          <pre><code>export const revalidate = 60;
+
+export default async function Page() {
+  const data = await fetch(url).then(r =&gt; r.json());
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+
+          <strong>SSR — rebuild every request:</strong>
+          <pre><code>export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const data = await fetch(url, { cache: "no-store" })
+    .then(r =&gt; r.json());
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+
+          <strong>CSR — render in the browser:</strong>
+          <pre><code>"use client";
+
+import { useEffect, useState } from "react";
+
+export default function Page() {
+  const [data, setData] = useState(null);
+
+  useEffect(() =&gt; {
+    fetch("/api/data")
+      .then(r =&gt; r.json())
+      .then(setData);
+  }, []);
+
+  if (!data) return &lt;p&gt;Loading…&lt;/p&gt;;
+  return &lt;View data={data} /&gt;;
+}</code></pre>
+        </span>
       </div>
       <div class="qa-item">
         <span class="q">Metadata API?</span>
@@ -2608,6 +2654,7 @@ console.log(6);
           avoids expensive direct DOM manipulations, improving performance and
           developer experience.</span>
       </div>
+
       <div class="qa-item">
         <span class="q">useMemo / useCallback / React.memo?</span>
         <span class="a"><strong>useMemo</strong> caches the result of a computation and
@@ -2619,6 +2666,7 @@ console.log(6);
           component that prevents a component from re‑rendering if its props
           haven't changed (shallow comparison).</span>
       </div>
+
       <div class="qa-item">
         <span class="q">Context API?</span>
         <span class="a">Context provides a way to pass data through the component tree
@@ -2629,6 +2677,7 @@ console.log(6);
           component consuming a context will re‑render whenever the context
           value changes, even if only part of the data changed.</span>
       </div>
+
       <div class="qa-item">
         <span class="q">Zustand?</span>
         <span class="a">Zustand is a
@@ -2639,6 +2688,7 @@ console.log(6);
           scalable than Context API for complex state and doesn't suffer from
           the same re‑rendering issues.</span>
       </div>
+
       <div class="qa-item">
         <span class="q">TanStack Query (React Query)?</span>
         <span class="a">TanStack Query is a powerful
@@ -2649,6 +2699,7 @@ console.log(6);
           collection. It abstracts away loading/error states and reduces
           boilerplate in data‑fetching components.</span>
       </div>
+
       <div class="qa-item">
         <span class="q">Why React Query?</span>
         <span class="a">React Query simplifies data fetching by managing the
@@ -2659,6 +2710,7 @@ console.log(6);
           infinite scrolling with built‑in hooks
           (<code>useInfiniteQuery</code>).</span>
       </div>
+
       <div class="qa-item">
         <span class="q">Cache?</span>
         <span class="a">In React Query, the cache stores fetched data. Each query has a
@@ -2668,6 +2720,7 @@ console.log(6);
           unused). The cache automatically updates in the background to keep
           data fresh without blocking the UI.</span>
       </div>
+
       <div class="qa-item">
         <span class="q">invalidateQueries?</span>
         <span class="a"><code>invalidateQueries</code> is a method that
@@ -2677,6 +2730,386 @@ console.log(6);
           data) to ensure the UI reflects the latest server state. You can
           invalidate specific queries by key or use a partial match to
           invalidate multiple related queries.</span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- ⚛️ STATE HOOKS -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">useState?</span>
+        <span class="a">Declares a <span class="highlight">state variable</span> that
+          persists across renders. Returns the current value and a setter
+          function. Updating it triggers a re‑render.
+          <pre><code>const [count, setCount] = useState(0);
+
+&lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+  {count}
+&lt;/button&gt;</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useReducer?</span>
+        <span class="a">Like <code>useState</code> but for
+          <span class="highlight">complex state logic</span>. You dispatch
+          actions and a reducer function returns the next state — useful when
+          the next state depends on the previous one or when many sub‑values
+          update together.
+          <pre><code>function reducer(state, action) {
+  switch (action.type) {
+    case "inc":
+      return { count: state.count + 1 };
+    default:
+      return state;
+  }
+}
+
+const [state, dispatch] = useReducer(reducer, { count: 0 });
+dispatch({ type: "inc" });</code></pre>
+        </span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- 🌐 CONTEXT -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">useContext?</span>
+        <span class="a">Reads and subscribes to a React Context. Any component
+          calling <code>useContext</code> re‑renders when the context value
+          changes — the standard way to consume global values like theme or
+          auth.
+          <pre><code>const ThemeContext = createContext("light");
+
+function Button() {
+  const theme = useContext(ThemeContext);
+  return &lt;button className={theme}&gt;Click&lt;/button&gt;;
+}</code></pre>
+        </span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- 📌 REFS -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">useRef?</span>
+        <span class="a">Holds a mutable value that
+          <span class="highlight">doesn't trigger re‑renders</span> when
+          changed. Commonly used to reference DOM nodes or store timer/interval
+          IDs.
+          <pre><code>const inputRef = useRef(null);
+
+&lt;input ref={inputRef} /&gt;
+&lt;button onClick={() =&gt; inputRef.current.focus()}&gt;
+  Focus
+&lt;/button&gt;</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useImperativeHandle?</span>
+        <span class="a">Customizes the value exposed to a parent when the parent
+          attaches a ref to your component. Rarely needed — used by libraries
+          that want to expose imperative methods like
+          <code>focus()</code> or <code>scrollTo()</code>.
+          <pre><code>const MyInput = forwardRef((props, ref) =&gt; {
+  const inputRef = useRef();
+
+  useImperativeHandle(ref, () =&gt; ({
+    focus: () =&gt; inputRef.current.focus(),
+  }));
+
+  return &lt;input ref={inputRef} /&gt;;
+});</code></pre>
+        </span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- 🔄 EFFECTS -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">useEffect?</span>
+        <span class="a">Runs <span class="highlight">side effects</span> after
+          render — data fetching, subscriptions, manually changing the DOM.
+          Runs after every render by default; a dependency array controls
+          when it re‑runs. Return a cleanup function to avoid leaks.
+          <pre><code>useEffect(() =&gt; {
+  const id = setInterval(() =&gt; console.log("tick"), 1000);
+
+  return () =&gt; clearInterval(id); // cleanup
+}, []); // run once on mount</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useLayoutEffect?</span>
+        <span class="a">Same as <code>useEffect</code> but fires
+          <span class="highlight">synchronously after DOM mutations and before
+            the browser paints</span>. Use it when you need to measure layout or
+          avoid a visible flicker.
+          <pre><code>useLayoutEffect(() =&gt; {
+  const { height } = ref.current.getBoundingClientRect();
+  setHeight(height);
+}, []);</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useInsertionEffect?</span>
+        <span class="a">Fires <span class="highlight">before React makes DOM
+            changes</span>. Almost exclusively used by <span style="color: red;">
+
+            CSS‑in‑JS libraries
+          </span>
+          to
+          inject styles before layout effects run. You'll rarely write this
+          yourself.
+          <pre><code>useInsertionEffect(() =&gt; {
+  const style = document.createElement("style");
+  style.textContent = ".box { color: red }";
+  document.head.appendChild(style);
+
+  return () =&gt; style.remove();
+}, []);</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useEffectEvent?</span>
+        <span class="a">Creates a <span class="highlight">non‑reactive
+            event</span> you can call inside an Effect without adding it to the
+          dependency array. Useful when an Effect needs the latest props/state
+          but shouldn't re‑run when they change.
+          <pre><code>function ChatRoom({ roomId, theme }) {
+  const onConnected = useEffectEvent(() => {
+    showNotification('Connected!', theme);
+  });
+
+  useEffect(() => {
+    const connection = createConnection(serverUrl, roomId);
+    connection.on('connected', () => {
+      onConnected();
+    });
+    connection.connect();
+    return () => connection.disconnect();
+  }, [roomId]); // ✅ All dependencies declared
+  // ...</code></pre>
+        </span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- ⚡ PERFORMANCE -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">useMemo?</span>
+        <span class="a">Caches the <span class="highlight">result of a
+            computation</span> and recomputes only when dependencies change.
+          Use it for expensive calculations, not for every value.
+          <pre><code>const sorted = useMemo(
+  () =&gt; items.slice().sort((a, b) =&gt; a.name.localeCompare(b.name)),
+  [items]
+);
+
+
+</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useCallback?</span>
+        <span class="a">Caches a <span class="highlight">function
+            reference</span> between renders. Useful when passing callbacks to
+          memoized children so they don't re‑render unnecessarily.
+          <pre><code>const handleClick = useCallback(() =&gt; {
+  setCount((c) =&gt; c + 1);
+}, []);</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useTransition?</span>
+        <span class="a">Marks a state update as
+          <span class="highlight">non‑urgent</span>, so React can keep urgent
+          updates (like typing) responsive while slow ones happen in the
+          background. Returns <code>[isPending, startTransition]</code>.
+          <pre><code>const [isPending, startTransition] = useTransition();
+
+function onChange(e) {
+  setQuery(e.target.value); // urgent
+
+  startTransition(() =&gt; {
+    setResults(filterHugeList(e.target.value)); // non-urgent
+  });
+}</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useDeferredValue?</span>
+        <span class="a">Defers updating a <span class="highlight">value</span>
+          so React can render urgent updates first. Unlike
+          <code>useTransition</code>, it doesn't give you
+          <code>isPending</code> — you just use the deferred value.
+          <pre><code>const deferredQuery = useDeferredValue(query);
+
+const results = useMemo(
+  () =&gt; filterHugeList(deferredQuery),
+  [deferredQuery]
+);</code></pre>
+        </span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- 🧰 OTHER -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">useId?</span>
+        <span class="a">Generates a <span class="highlight">unique, stable
+            ID</span> that's consistent between server and client. Use it for
+          accessibility attributes like <code>htmlFor</code> /
+          <code>aria-describedby</code>.
+          <pre><code>const id = useId();
+
+&lt;label htmlFor={id}&gt;Email&lt;/label&gt;
+&lt;input id={id} /&gt;</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useSyncExternalStore?</span>
+        <span class="a">Subscribes a component to an
+          <span class="highlight">external store</span> (Redux, Zustand,
+          browser APIs). Ensures the component stays in sync and avoids
+          tearing during concurrent rendering.
+          <pre><code>const isOnline = useSyncExternalStore(
+  (cb) =&gt; {
+    window.addEventListener("online", cb);
+    window.addEventListener("offline", cb);
+    return () =&gt; {
+      window.removeEventListener("online", cb);
+      window.removeEventListener("offline", cb);
+    };
+  },
+  () =&gt; navigator.onLine
+);</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useDebugValue?</span>
+        <span class="a">Adds a <span class="highlight">label to a custom
+            Hook</span> so it shows up in React DevTools. Only used inside custom
+          hooks — has no effect on rendered output.
+          <pre><code>function useOnlineStatus() {
+  const isOnline = useSyncExternalStore(...);
+
+  useDebugValue(isOnline ? "Online" : "Offline");
+
+  return isOnline;
+}</code></pre>
+        </span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- 🆕 REACT 19 -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">use (React 19)?</span>
+        <span class="a">Reads a <span class="highlight">Promise or
+            Context</span> and suspends until it resolves. Unlike other hooks,
+          it can be called conditionally.
+          <pre><code>function Comments({ commentsPromise }) {
+  const comments = use(commentsPromise); // suspends until resolved
+
+  return comments.map((c) =&gt; (
+    &lt;p key={c.id}&gt;{c.text}&lt;/p&gt;
+  ));
+}</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useActionState (React 19)?</span>
+        <span class="a">Manages state driven by a form action. Returns
+          <code>[state, formAction, isPending]</code> — replaces the old
+          <code>useFormState</code>. Great for validation errors and
+          pending states.
+          <pre><code>const [error, submitAction, isPending] = useActionState(
+  async (prev, formData) =&gt; {
+    const err = await createTodo(formData);
+    return err ?? null;
+  },
+  null
+);
+
+&lt;form action={submitAction}&gt;
+  &lt;input name="title" /&gt;
+  &lt;button disabled={isPending}&gt;Add&lt;/button&gt;
+  {error &amp;&amp; &lt;p&gt;{error}&lt;/p&gt;}
+&lt;/form&gt;</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useFormStatus (React 19)?</span>
+        <span class="a">Reads the <span class="highlight">submission state
+            of the parent form</span>. Must be used inside a component that
+          lives inside a <code>&lt;form&gt;</code>.
+          <pre><code>function SubmitButton() {
+  const { pending } = useFormStatus();
+
+  return (
+    &lt;button disabled={pending}&gt;
+      {pending ? "Saving…" : "Save"}
+    &lt;/button&gt;
+  );
+}</code></pre>
+        </span>
+      </div>
+
+      <div class="qa-item">
+        <span class="q">useOptimistic (React 19)?</span>
+        <span class="a">Shows an <span class="highlight">optimistic
+            state</span> while an async action is pending, then reconciles with
+          the real result when it settles. Makes UIs feel instant.
+          <pre><code>const [optimisticTodos, addOptimisticTodo] = useOptimistic(
+  todos,
+  (state, newTodo) =&gt; [...state, { id: "temp", ...newTodo }]
+);
+
+async function formAction(formData) {
+  addOptimisticTodo({ title: formData.get("title") });
+
+  await db.todo.create({
+    data: { title: formData.get("title") },
+  });
+}</code></pre>
+        </span>
+      </div>
+
+      <!-- ============================= -->
+      <!-- ✨ CUSTOM -->
+      <!-- ============================= -->
+      <div class="qa-item">
+        <span class="q">Custom Hooks?</span>
+        <span class="a">A custom Hook is just a JavaScript function whose name
+          starts with <code>use</code> and that calls other Hooks. It lets you
+          <span class="highlight">extract and reuse stateful logic</span>
+          across components without repeating yourself.
+          <pre><code>function useLocalStorage(key, initial) {
+  const [value, setValue] = useState(
+    () =&gt; JSON.parse(localStorage.getItem(key)) ?? initial
+  );
+
+  useEffect(() =&gt; {
+    localStorage.setItem(key, JSON.stringify(value));
+  }, [key, value]);
+
+  return [value, setValue];
+}
+
+// Usage
+const [theme, setTheme] = useLocalStorage("theme", "light");</code></pre>
+        </span>
       </div>
     </div>
 
